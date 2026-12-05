@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 import logging
 
 from homeassistant.config_entries import ConfigEntry
@@ -10,6 +10,7 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -21,6 +22,9 @@ CONF_CLASS = "class"
 CONF_COURSES = "courses"
 # How far ahead to look for the next published plan (covers holidays without hammering the server)
 LOOKAHEAD_DAYS = 14
+# stundenplan24 keeps roughly the last week and a half of plans; learn usual end times from them
+HISTORY_DAYS = 14
+KEEP_DAYS = 60
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,6 +39,33 @@ class VpMobilCoordinator(DataUpdateCoordinator[dict]):
             update_interval=timedelta(minutes=15),
         )
         self.session = async_get_clientsession(hass)
+        self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.history")
+        self.history: dict[str, str | None] = {}
+        self.history_loaded = False
+
+    async def _learn(self, today: date) -> None:
+        """Backfill past school days for the currently selected courses."""
+        courses = sorted(self.config_entry.options.get(CONF_COURSES, []))
+        if not self.history_loaded:
+            saved = await self.store.async_load() or {}
+            if saved.get("courses") == courses:
+                self.history = saved["days"]
+            self.history_loaded = True
+
+        cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
+        history = {d: end for d, end in self.history.items() if d >= cutoff}
+        for offset in range(1, HISTORY_DAYS + 1):
+            day = today - timedelta(days=offset)
+            if day.weekday() < 5 and day.isoformat() not in history:
+                try:
+                    plan = await self._fetch_plan(day)
+                except api.VpMobilError as err:
+                    _LOGGER.debug("Could not load historical plan for %s: %s", day, err)
+                    break
+                history[day.isoformat()] = api.clean_end(plan) if plan and plan["date"] == day else None
+        if history != self.history:
+            await self.store.async_save({"courses": courses, "days": history})
+            self.history = history
 
     async def _fetch_plan(self, day) -> dict | None:
         d = self.config_entry.data
@@ -58,6 +89,7 @@ class VpMobilCoordinator(DataUpdateCoordinator[dict]):
             raise ConfigEntryAuthFailed from err
         except api.VpMobilError as err:
             raise UpdateFailed(str(err)) from err
+        await self._learn(today)
         return data
 
 
@@ -70,3 +102,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return await hass.config_entries.async_unload_platforms(entry, [Platform.SENSOR])
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    await Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.history").async_remove()

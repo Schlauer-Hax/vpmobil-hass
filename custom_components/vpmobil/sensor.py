@@ -7,7 +7,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from . import CONF_CLASS, CONF_SCHOOL, DOMAIN, VpMobilCoordinator
+from . import CONF_CLASS, CONF_SCHOOL, DOMAIN, VpMobilCoordinator, api
 
 
 async def async_setup_entry(
@@ -51,12 +51,20 @@ class VpMobilSensor(CoordinatorEntity[VpMobilCoordinator], SensorEntity):
         if (plan := self._plan) is None:
             return None
         lessons = plan["lessons"]
+        last = max((l["end"] for l in lessons if not l["cancelled"] and l["end"]), default=None)
+        usual = api.usual_end(self.coordinator.history, plan["date"].weekday())
+        scheduled = max((l["end"] for l in lessons if l["end"]), default=None)
+        # A cancelled final period gives a direct comparison, even on an atypical timetable.
+        expected = scheduled if scheduled != last else usual
         return {
             "date": plan["date"].isoformat(),
             "updated": plan["updated"],
             "info": plan["info"],
             "first_lesson": min((l["begin"] for l in lessons if not l["cancelled"]), default=None),
-            "last_lesson": max((l["end"] for l in lessons if not l["cancelled"]), default=None),
+            "last_lesson": last,
+            "usual_last_lesson": usual,
+            "expected_last_lesson": expected,
+            "last_lesson_changed": expected is not None and last != expected,
             "changes": [l for l in lessons if l["changed"] or l["cancelled"]],
             "lessons": lessons,
         }

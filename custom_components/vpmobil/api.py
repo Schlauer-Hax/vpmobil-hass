@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import date, datetime
 import xml.etree.ElementTree as ET
 
@@ -87,6 +88,25 @@ def parse_plan(root: ET.Element, cls: str, selected: list[str] | None = None) ->
         "info": [z.text for z in root.iterfind("ZusatzInfo/ZiZeile") if z.text],
         "lessons": lessons,
     }
+
+
+def clean_end(plan: dict) -> str | None:
+    """End of the day if it ran as usual: the last lesson is unchanged and nothing after it was cancelled."""
+    lessons = plan["lessons"]
+    if not lessons or any(not lesson["end"] for lesson in lessons):
+        return None
+    end = max(lesson["end"] for lesson in lessons)
+    last = [lesson for lesson in lessons if lesson["end"] == end and not lesson["cancelled"]]
+    return end if last and all(not lesson["changed"] for lesson in last) else None
+
+
+def usual_end(history: dict[str, str | None], weekday: int) -> str | None:
+    """Most common of the last four clean ends for this weekday. Ties favor the newest."""
+    ends = [
+        end for day, end in sorted(history.items(), reverse=True)
+        if end and date.fromisoformat(day).weekday() == weekday
+    ]
+    return Counter(ends[:4]).most_common(1)[0][0] if ends else None
 
 
 def plan_file(day: date) -> str:
