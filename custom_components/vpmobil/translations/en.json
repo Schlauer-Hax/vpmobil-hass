@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "stundenplan24",
+        "data": {
+          "school": "School number",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "class": {
+        "title": "Choose class",
+        "data": {
+          "class": "Class"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "courses": {
+        "title": "Choose courses",
+        "description": "Only show lessons of these courses. Leave empty for all.",
+        "data": {
+          "courses": "Courses"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong school number, username or password",
+      "cannot_connect": "Could not reach stundenplan24"
+    },
+    "abort": {
+      "already_configured": "This class is already configured",
+      "reauth_successful": "Login updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today"
+      },
+      "next": {
+        "name": "Next school day"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose courses",
+        "description": "Only show lessons of these courses. Leave empty for all.",
+        "data": {
+          "courses": "Courses"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Could not reach stundenplan24",
+      "invalid_auth": "Wrong school number, username or password"
+    }
+  }
+}

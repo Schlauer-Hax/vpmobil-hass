@@ -1,0 +1,11 @@
+{
+  "domain": "vpmobil",
+  "name": "VpMobil (stundenplan24)",
+  "codeowners": ["@Schlauer-Hax"],
+  "config_flow": true,
+  "documentation": "https://github.com/Schlauer-Hax/vpmobil-hass",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

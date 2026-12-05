@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "stundenplan24",
+        "data": {
+          "school": "Schulnummer",
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "class": {
+        "title": "Klasse wählen",
+        "data": {
+          "class": "Klasse"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "courses": {
+        "title": "Kurse wählen",
+        "description": "Nur Stunden dieser Kurse anzeigen. Leer lassen für alle.",
+        "data": {
+          "courses": "Kurse"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Schulnummer, Benutzername oder Passwort falsch",
+      "cannot_connect": "stundenplan24 nicht erreichbar"
+    },
+    "abort": {
+      "already_configured": "Diese Klasse ist bereits eingerichtet",
+      "reauth_successful": "Anmeldung aktualisiert"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Heute"
+      },
+      "next": {
+        "name": "Nächster Schultag"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kurse wählen",
+        "description": "Nur Stunden dieser Kurse anzeigen. Leer lassen für alle.",
+        "data": {
+          "courses": "Kurse"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "stundenplan24 nicht erreichbar",
+      "invalid_auth": "Schulnummer, Benutzername oder Passwort falsch"
+    }
+  }
+}

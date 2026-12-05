@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VpMobil><Kopf><zeitstempel>04.12.2026, 08:39</zeitstempel><datei>PlanKl20261209.xml</datei></Kopf>
+<Klassen>
+<Kl><Kurz>05/1</Kurz><Pl>
+<Std><St>1</St><Beginn>07:30</Beginn><Ende>08:15</Ende><Fa>DE</Fa><Le>Abc</Le><Ra>B106</Ra><Nr>1</Nr><If /></Std>
+<Std><St>2</St><Beginn>08:15</Beginn><Ende>09:00</Ende><Fa FaAe="FaGeaendert">---</Fa><Le LeAe="LeGeaendert" /><Ra RaAe="RaGeaendert" /><Nr>2</Nr><If>EN fällt aus</If></Std>
+<Std><St>3</St><Beginn>09:25</Beginn><Ende>10:10</Ende><Fa>MA</Fa><Le LeAe="LeGeaendert">Xyz</Le><Ra>B106</Ra><Nr>3</Nr><If>MA Frau A vertreten</If></Std>
+</Pl></Kl>
+<Kl><Kurz>JG12</Kurz>
+<Kurse><Ku><KKz KLe="Def">ma1</KKz></Ku><Ku><KKz KLe="Ghi">MA1</KKz></Ku><Ku><KKz KLe="Jkl">en3</KKz></Ku></Kurse>
+<Unterricht><Ue><UeNr UeLe="Def" UeFa="MA" UeGr="ma1">9</UeNr></Ue><Ue><UeNr UeLe="Ghi" UeFa="MA" UeGr="MA1">10</UeNr></Ue><Ue><UeNr UeLe="Jkl" UeFa="EN" UeGr="en3">11</UeNr></Ue></Unterricht>
+<Pl>
+<Std><St>1</St><Beginn>07:30</Beginn><Ende>08:15</Ende><Fa>ma1</Fa><Ku2>ma1</Ku2><Le>Def</Le><Ra>A101</Ra><Nr>9</Nr><If /></Std>
+<Std><St>1</St><Beginn>07:30</Beginn><Ende>08:15</Ende><Fa>MA1</Fa><Ku2>MA1</Ku2><Le>Ghi</Le><Ra>A102</Ra><Nr>10</Nr><If /></Std>
+<Std><St>2</St><Beginn>08:15</Beginn><Ende>09:00</Ende><Fa FaAe="FaGeaendert">---</Fa><Le /><Ra /><Nr>11</Nr><If>en3 fällt aus</If></Std>
+<Std><St>3</St><Beginn>09:25</Beginn><Ende>10:10</Ende><Fa>Exk</Fa><Le>Def</Le><Ra /><Nr>99</Nr><If>Exkursion</If></Std>
+</Pl></Kl>
+</Klassen>
+<ZusatzInfo><ZiZeile>Testinfo</ZiZeile></ZusatzInfo></VpMobil>
